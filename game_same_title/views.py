@@ -434,8 +434,8 @@ def post_or_edit_same_title(request, novel_id=None):
                 if action == 'draft' or action == 'rest':
                     if form.is_valid():
                         novel.content = form.cleaned_data['content']
-                        # content, title, initialを更新対象に指定
-                        novel.save(update_fields=['content'])
+                        novel.genre = form.cleaned_data['genre']
+                        novel.save(update_fields=['content', 'genre'])
                         messages.success(request, '変更が保存されました。')
                     if action == 'draft':
                         return redirect('game_same_title:post_or_edit_same_title_with_id', novel_id=novel.id)
@@ -444,9 +444,10 @@ def post_or_edit_same_title(request, novel_id=None):
                 elif action == 'publish':
                     if form.is_valid():
                         novel.content = form.cleaned_data['content']
+                        novel.genre = form.cleaned_data['genre']
                         novel.status = 'published'  # ステータスをpublishedに設定
                         novel.published_date = timezone.localtime(timezone.now())  # 🔥 JST公開日時を設定
-                        novel.save(update_fields=['content', 'status', 'published_date'])  # 🆕 published_dateを追加
+                        novel.save(update_fields=['content', 'genre', 'status', 'published_date'])
                         messages.success(request, '小説が更新され、公開されました。')
                         return redirect('game_same_title:same_title')
                 elif action == 'delete':
@@ -460,7 +461,7 @@ def post_or_edit_same_title(request, novel_id=None):
                         novel.status = 'published'  # ステータスをpublishedに設定
                         novel.published_date = timezone.localtime(timezone.now())  # 🔥 JST公開日時を設定
                         # 🔥 ジャンルはユーザー選択のまま（変更しない）
-                        novel.save(update_fields=['content', 'status', 'published_date', 'is_same_title_game'])  # 🆕 published_dateを追加
+                        novel.save(update_fields=['content', 'genre', 'status', 'published_date', 'is_same_title_game'])
                         # 🔥 メッセージは一番槍・追随投稿で別々に出す（重複削除）
                         if not existing_entry and novel.is_same_title_game:
                             user_instance = User.objects.get(username=novel.author.username)
@@ -534,11 +535,11 @@ def post_or_edit_same_title(request, novel_id=None):
                 elif action == 'draft' or action == 'rest':
                     # 🔥🔥🔥 同タイトル公開済みは絶対に非公開にさせへん！（2025-11-28・けーにもーん厳命）🔥🔥🔥
                     if novel.is_same_title_game and novel.published_date:
-                        # 公開済みなので status は絶対に変更せず、内容だけ保存
+                        # 公開済みなので status は絶対に変更せず、内容とジャンルだけ保存
                         if form.is_valid():
                             novel.content = form.cleaned_data['content']
-                            # 🔥 update_fields で content のみ更新、status は絶対に触らへん
-                            novel.save(update_fields=['content'])
+                            novel.genre = form.cleaned_data['genre']
+                            novel.save(update_fields=['content', 'genre'])
                             form.save_m2m()
                             messages.success(request, '保存しました。（公開状態は維持されています）')
                         return redirect(reverse('game_same_title:post_or_edit_same_title_with_id', kwargs={'novel_id': novel.id}))
