@@ -279,8 +279,8 @@
         </div>
         <!-- 下書きとして保存ボタン -->
         <button type="submit" name="action" value="draft" class="btn btn-secondary" style="margin-top: 0% !important;display: inline-flex; align-items: center; padding: 8px 12px; border-radius: 20px; background-color: orchid; color: white; margin-right: 10px;margin-bottom: 20px; font-size: 24px !important; font-weight: bold;">
-            <span style="margin-right: 8px; font-size: 20px; font-weight: bold;">保存</span>
-            <img src="{% static 'images/save.svg' %}" alt="Icon" style="height: 24px;"> 
+            <span style="margin-right: 8px; font-size: 20px; font-weight: bold;">{% if is_published %}編集投稿{% else %}保存{% endif %}</span>
+            <img src="{% static 'images/save.svg' %}" alt="Icon" style="height: 24px;">
         </button>
 
 
