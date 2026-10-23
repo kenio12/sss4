@@ -37,5 +37,5 @@ RUN chmod -R 755 /code /app
 # 非rootユーザーに切り替え
 USER celery_user
 
-# アプリケーションの起動
-CMD gunicorn mynovelsite.wsgi:application --bind 0.0.0.0:${PORT:-8000}
+# アプリケーションの起動（Cloud Run: 起動時にcollectstatic→migrate→gunicorn）
+CMD python manage.py collectstatic --noinput; python manage.py migrate --noinput; gunicorn mynovelsite.wsgi:application --bind 0.0.0.0:${PORT:-8000}

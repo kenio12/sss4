@@ -1,0 +1,12 @@
+[build]
+dockerfilePath = "Dockerfile"
+
+[deploy]
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+startCommand = "gunicorn mynovelsite.wsgi:application --log-file -"
+
+# 注: Celery worker / beat は Railway 上で別サービスとして作成する。
+#   worker サービス startCommand: celery -A mynovelsite worker -l info
+#   beat   サービス startCommand: celery -A mynovelsite beat -l info --scheduler=celery.beat.PersistentScheduler
+# Redis(Upstash rediss://...) と DB(AWS RDS) は外部サービスなので環境変数で接続する。
