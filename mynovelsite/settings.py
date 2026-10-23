@@ -177,7 +177,6 @@ TIME_ZONE = 'Asia/Tokyo'
 
 USE_I18N = True
 
-USE_L10N = True
 
 USE_TZ = True
 
@@ -189,7 +188,11 @@ STATIC_URL = '/static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 # WhiteNoiseの設定
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+# Django 5.1 から STATICFILES_STORAGE は使えん＝STORAGES で指定する
+STORAGES = {
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage'},
+}
 
 # WhiteNoiseの追加設定（画像ファイルのキャッシュ対応）
 WHITENOISE_MAX_AGE = 31536000  # 1年間キャッシュ

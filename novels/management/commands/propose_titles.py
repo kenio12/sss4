@@ -4,6 +4,7 @@ from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
 from django.utils import timezone
 from datetime import datetime
+from datetime import timezone as dt_timezone  # Django 5 で django.utils.timezone.utc は消えた
 from game_same_title.models import TitleProposal
 from dateutil.relativedelta import relativedelta
 
@@ -35,8 +36,8 @@ class Command(BaseCommand):
         proposed_titles = set(TitleProposal.objects.values_list('title', flat=True))
         titles = [title for title in all_titles if title not in proposed_titles]
 
-        proposed_at = datetime(2024, 3, 1, tzinfo=timezone.utc)
-        proposal_month = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        proposed_at = datetime(2024, 3, 1, tzinfo=dt_timezone.utc)
+        proposal_month = datetime(2024, 3, 1, tzinfo=dt_timezone.utc)
 
         for _ in range(100 * 12):  # 12ヶ月分の提案を行う
             if len(titles) < 3:  # タイトルが足りなくなったらリセット
