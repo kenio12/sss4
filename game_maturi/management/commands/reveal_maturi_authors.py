@@ -8,7 +8,7 @@ class Command(BaseCommand):
     help = '祭りゲームの作者とコメント投稿者を公開する'
 
     def handle(self, *args, **options):
-        now = timezone.now().date()
+        now = timezone.localtime(timezone.now()).date()  # 日本の日付で比べる（UTC やと0時の明かしが1日遅れる）
         revealed_count = 0
 
         try:
